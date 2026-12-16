@@ -37,46 +37,46 @@
 
 # About
 
-This plugin help to use haptics on mobile app (Android/iOS). Because the default vibration options of Godot is a bit to strong on some old Android/iOS device since vibration duration does not work on them.
+This plugin simplifies the use of haptics on mobile (Android/iOS). Godot's default vibration options are a bit too strong on some old mobile devices that don't support duration control.
 
-*Notes:* On iPhone, haptics only available on newer modals.
+_Notes:_ On iPhone, haptics only available on newer models.
 
-Was build using automation scripts combine with CI/CD to help faster the release progress and well as release hotfix which save some of our times.
+Built using automation scripts combined with CI/CD to speed up and standardize the release process, including hotfixes.
 
-Support Godot 3 & 4.
+Supports Godot 3 & 4.
 
 # Installation
 
 ## Android
 
-Download the [android plugin](https://github.com/kyoz/godot-haptics/releases) (match your Godot version), extract them to `your_project/android/plugins`
+Download the [Android plugin](https://github.com/kyoz/godot-haptics/releases) (match your Godot version), extract them to `your_project/android/plugins`.
 
-Enable `Haptics` plugin in your android export preset
+Enable `Haptics` plugin in your Android export preset.
 
 Enable `Vibrate` permission.
 
-*Note*: You must [use gradle build](https://docs.godotengine.org/en/stable/tutorials/export/android_gradle_build.html) for Android to use plugins.
+_Note_: You must use a [Gradle build](https://docs.godotengine.org/en/stable/tutorials/export/android_gradle_build.html) for Android to use plugins.
 
 ## iOS
 
-Download the [ios plugin](https://github.com/kyoz/godot-haptics/releases) (match your Godot version), extract them to `ios/plugins`
+Download the [iOS plugin](https://github.com/kyoz/godot-haptics/releases) (match your Godot version) and extract it to `ios/plugins`.
 
-Enable `Haptics` plugin in your ios export preset
+Enable `Haptics` plugin in your iOS export preset.
 
 # Usage
 
-You will need to add an `autoload` script to use this plugin more easily.
+To use this plugin more easily, add an `autoload` script.
 
-Download [autoload file](./autoload) to your game (Choose correct Godot version). Add it to your project `autoload` list.
+Download your Godot version's [autoload file](./autoload) and add it to your project's Autoload list.
 
 Then you can easily use it anywhere with:
 
-```gdscript
+````gdscript
 Haptics.light()
 Haptics.medium()
 Haptics.heavy()
 
-Why have to call `init()`. Well, if you don't want to call init, you can change `init()` to `_ready()` on the `autoload` file. But for my experience when using a lots of plugin, init all plugins on `_ready()` is not a good idea. So i let you choose whenever you init the plugin. When showing a loading scene...etc...
+Why have to call `init()`. Well, if you don't want to call init, you can change `init()` to `_ready()` on the `autoload` file. But from my experience when using many plugins, initializing all plugins on `_ready()` is not a good idea. So, I let you choose whenever you init the plugin. When showing a loading scene...etc...
 
 For more detail, see [examples](./example/)
 
@@ -85,20 +85,22 @@ For more detail, see [examples](./example/)
 ## Methods
 
 ```gdscript
-void light() # A collision between small, light user interface elements
-void medium() # A collision between moderately sized user interface elements	
-void heavy() # A collision between large, heavy user interface elements
-```
+void light(AndroidVibrationUsage android_usage = AndroidVibrationUsage.USAGE_UNKNOWN) # A collision between small, light user interface elements
+void medium(AndroidVibrationUsage android_usage = AndroidVibrationUsage.USAGE_UNKNOWN) # A collision between moderately sized user interface elements
+void heavy(AndroidVibrationUsage android_usage = AndroidVibrationUsage.USAGE_UNKNOWN) # A collision between large, heavy user interface elements
+````
+
+On iOS, android_usage is ignored.
 
 # Contribute
 
-I want to help contribute to Godot community so i create these plugins. I've prepared almost everything to help the development and release progress faster and easier.
+I want to help contribute to Godot community, so I create these plugins. I've prepared almost everything to help make the development and release progress faster and easier.
 
-Only one command and you'll build, release this plugin. Read [DEVELOP.md](./DEVELOP.md) for more information.
+Only one command and you'll build and release this plugin. Read [DEVELOP.md](./DEVELOP.md) for more information.
 
-If you found bug of the plugin, please open issues.
+If you found any bugs in the plugin, please open issues.
 
-If you have time to fix bugs or improve the plugins. Please open PR, it's always welcome.
+If you have time to fix bugs or improve the plugins. Please open a PR, it's always welcome.
 
 # License
 
