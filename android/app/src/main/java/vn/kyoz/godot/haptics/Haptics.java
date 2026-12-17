@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.os.Vibrator;
 import android.os.VibratorManager;
+import android.os.VibrationAttributes;
 import android.os.VibrationEffect;
 import android.os.Build;
 import android.util.Log;
@@ -17,6 +18,8 @@ import org.godotengine.godot.plugin.SignalInfo;
 import org.godotengine.godot.plugin.UsedByGodot;
 
 import java.util.Set;
+import java.util.Arrays;
+import java.util.HashSet;
 
 public class Haptics extends GodotPlugin {
     private static final String TAG = "GodotHaptics";
@@ -24,6 +27,22 @@ public class Haptics extends GodotPlugin {
     private Context context;
     private final Vibrator vibrator;
 
+    private static final Set<Integer> HAPTICS_USAGES = new HashSet<>(
+        Arrays.asList(
+            VibrationAttributes.USAGE_ACCESSIBILITY,
+            VibrationAttributes.USAGE_ALARM,
+            VibrationAttributes.USAGE_COMMUNICATION_REQUEST,
+            // VibrationAttributes.USAGE_GESTURE_INPUT,
+            // ^ Added in API level 36.1; not supported on older versions
+            VibrationAttributes.USAGE_HARDWARE_FEEDBACK,
+            VibrationAttributes.USAGE_MEDIA,
+            VibrationAttributes.USAGE_NOTIFICATION,
+            VibrationAttributes.USAGE_PHYSICAL_EMULATION,
+            VibrationAttributes.USAGE_RINGTONE,
+            VibrationAttributes.USAGE_TOUCH,
+            VibrationAttributes.USAGE_UNKNOWN
+        )
+    );
 
     public Haptics(Godot godot) {
         super(godot);
@@ -44,7 +63,6 @@ public class Haptics extends GodotPlugin {
         return getClass().getSimpleName();
     }
 
-
     @SuppressWarnings("deprecation")
     private Vibrator getDeprecatedVibrator(Context context) {
         return (Vibrator) context.getSystemService(Context.VIBRATOR_SERVICE);
@@ -60,39 +78,40 @@ public class Haptics extends GodotPlugin {
         vibrator.vibrate(pattern, repeat);
     }
 
+    private VibrationAttributes buildAttributes(int usage) {
+        return new VibrationAttributes.Builder().setUsage(usage).build();
+    }
+
+    private void vibrate(HapticsImpactType type, int usage) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (!HAPTICS_USAGES.contains(usage)) {
+                Log.w(TAG, "Vibration usage not found");
+                return;
+            }
+
+            vibrator.vibrate(VibrationEffect.createWaveform(type.getTimings(), type.getAmplitudes(), -1), buildAttributes(usage));
+        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            vibrator.vibrate(VibrationEffect.createWaveform(type.getTimings(), type.getAmplitudes(), -1)); // Vibration attributes not supported
+        } else {
+            vibratePre26(type.getOldSDKPattern(), -1);
+        }
+    }
+
     @UsedByGodot
-    public void light() {
+    public void light(int usage) {
         Log.d(TAG, "called light()");
-        HapticsImpactType type = HapticsImpactType.LIGHT;
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            vibrator.vibrate(VibrationEffect.createWaveform(type.getTimings(), type.getAmplitudes(), -1));
-        } else {
-            vibratePre26(type.getOldSDKPattern(), -1);
-        }
+        vibrate(HapticsImpactType.LIGHT, usage);
     }
 
     @UsedByGodot
-    public void medium() {
+    public void medium(int usage) {
         Log.d(TAG, "called medium()");
-        HapticsImpactType type = HapticsImpactType.MEDIUM;
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            vibrator.vibrate(VibrationEffect.createWaveform(type.getTimings(), type.getAmplitudes(), -1));
-        } else {
-            vibratePre26(type.getOldSDKPattern(), -1);
-        }
+        vibrate(HapticsImpactType.MEDIUM, usage);
     }
 
     @UsedByGodot
-    public void heavy() {
+    public void heavy(int usage) {
         Log.d(TAG, "called heavy()");
-        HapticsImpactType type = HapticsImpactType.HEAVY;
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            vibrator.vibrate(VibrationEffect.createWaveform(type.getTimings(), type.getAmplitudes(), -1));
-        } else {
-            vibratePre26(type.getOldSDKPattern(), -1);
-        }
+        vibrate(HapticsImpactType.HEAVY, usage);
     }
 }
