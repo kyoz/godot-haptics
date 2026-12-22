@@ -121,7 +121,7 @@ Download the autoload file for [Godot 3](./autoload/godot_3/Haptics.gd) or [Godo
 Call `init()` once, for example in your first scene:
 
 ```gdscript
-func _ready():
+func _ready() -> void:
 	Haptics.init()
 ```
 

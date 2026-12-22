@@ -2,16 +2,16 @@ extends Node
 
 signal on_error(error_message)
 
-var haptics = null
+var haptics: Object = null
 
 
 # Change this to _ready() if you want automatically init
-func init():
+func init() -> void:
 	if Engine.has_singleton("Haptics"):
 		haptics = Engine.get_singleton("Haptics")
 
 
-func light():
+func light() -> void:
 	if not haptics:
 		not_found_plugin()
 		return
@@ -19,7 +19,7 @@ func light():
 	haptics.light()
 
 
-func medium():
+func medium() -> void:
 	if not haptics:
 		not_found_plugin()
 		return
@@ -27,7 +27,7 @@ func medium():
 	haptics.medium()
 
 
-func heavy():
+func heavy() -> void:
 	if not haptics:
 		not_found_plugin()
 		return
@@ -35,5 +35,5 @@ func heavy():
 	haptics.heavy()
 
 
-func not_found_plugin():
+func not_found_plugin() -> void:
 	print('[Haptics] Not found plugin. Please ensure that you checked Haptics plugin in the export template')
