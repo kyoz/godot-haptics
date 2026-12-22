@@ -21,6 +21,7 @@ mkdir -p ios/godot
 echo ">> Preparing extracted header template..."
 HEADER_FILE=$(get_ios_template_file_name $BUILD_VERSION)
 unzip ${CACHE_DIR}/${HEADER_FILE} -d ./ios/
+ensure_ios_generated_headers
 
 echo ">> Building..."
 MAJOR_VERSION=$(get_major_version $BUILD_VERSION)

@@ -8,3 +8,6 @@ android
 exported/
 ios/plugins/*
 !ios/plugins/dummy
+
+# Built by scripts/android/build.sh
+*.aar

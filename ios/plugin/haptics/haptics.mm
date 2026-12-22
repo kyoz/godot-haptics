@@ -6,7 +6,6 @@
 //
 
 #import <Foundation/Foundation.h>
-#import <AVFoundation/AVFoundation.h>
 #import <UIKit/UIKit.h>
 
 #ifdef VERSION_4_0
@@ -42,20 +41,37 @@ void Haptics::_bind_methods() {
     ClassDB::bind_method("heavy", &Haptics::heavy);
 }
 
+// Keep the generators alive and prepared, so the next impact has less delay
+static void play_impact(UIImpactFeedbackStyle style) {
+    void (^play)(void) = ^{
+        static UIImpactFeedbackGenerator *generators[3];
+
+        UIImpactFeedbackGenerator *generator = generators[style];
+        if (generator == nil) {
+            generator = [[UIImpactFeedbackGenerator alloc] initWithStyle:style];
+            generators[style] = generator;
+        }
+
+        [generator impactOccurred];
+        [generator prepare];
+    };
+
+    // UIKit must be used on the main thread
+    if ([NSThread isMainThread]) {
+        play();
+    } else {
+        dispatch_async(dispatch_get_main_queue(), play);
+    }
+}
+
 void Haptics::light() {
-    UIImpactFeedbackGenerator *generator = [[UIImpactFeedbackGenerator alloc] initWithStyle:UIImpactFeedbackStyleLight];
-    [generator prepare];
-    [generator impactOccurred];
+    play_impact(UIImpactFeedbackStyleLight);
 }
 
 void Haptics::medium() {
-    UIImpactFeedbackGenerator *generator = [[UIImpactFeedbackGenerator alloc] initWithStyle:UIImpactFeedbackStyleMedium];
-    [generator prepare];
-    [generator impactOccurred];
+    play_impact(UIImpactFeedbackStyleMedium);
 }
 
 void Haptics::heavy() {
-    UIImpactFeedbackGenerator *generator = [[UIImpactFeedbackGenerator alloc] initWithStyle:UIImpactFeedbackStyleHeavy];
-    [generator prepare];
-    [generator impactOccurred];
+    play_impact(UIImpactFeedbackStyleHeavy);
 }

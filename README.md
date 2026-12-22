@@ -47,50 +47,107 @@ Supports Godot 3 & 4.
 
 # Installation
 
-## Android
+Download the plugin from [Releases](https://github.com/kyoz/godot-haptics/releases). Choose the files that match your Godot version:
 
-Download the [Android plugin](https://github.com/kyoz/godot-haptics/releases) (match your Godot version), extract them to `your_project/android/plugins`.
+- `android-template-<godot version>.zip` for Android
+- `ios-template-<godot version>.zip` for iOS
 
-Enable `Haptics` plugin in your Android export preset.
+Then follow the guide for your version: [Godot 4.2+](#godot-42) or [Godot 3.x, 4.0, 4.1](#godot-3x-40-41).
 
-Enable `Vibrate` permission.
+## Godot 4.2+
 
-_Note_: You must use a [Gradle build](https://docs.godotengine.org/en/stable/tutorials/export/android_gradle_build.html) for Android to use plugins.
+### Android
 
-## iOS
+1. Extract the Android zip to the root folder of your project (where `project.godot` is).
+2. Open `Project > Project Settings > Plugins` and enable `Haptics`.
+3. Open `Project > Install Android Build Template...` and install it, if you haven't yet.
+4. Open `Project > Export...`, select your Android preset and enable `Use Gradle Build`.
 
-Download the [iOS plugin](https://github.com/kyoz/godot-haptics/releases) (match your Godot version) and extract it to `ios/plugins`.
+The `Vibrate` permission is already included in the plugin, you don't have to enable it.
 
-Enable `Haptics` plugin in your iOS export preset.
+> **Upgrading from an old version?** Remove `Haptics.gdap` and `haptics-release.aar` from `android/plugins` first, or the build can fail because of duplicate classes. Your code stays the same.
+
+### iOS
+
+1. Extract the iOS zip to `ios/plugins` in your project.
+2. Open `Project > Export...`, select your iOS preset and enable `Haptics` in the `Plugins` section.
+
+### Autoload
+
+1. Download [Haptics.gd](./autoload/godot_4/Haptics.gd) and put it in your project, for example `autoload/Haptics.gd`.
+2. Open `Project > Project Settings > Globals > Autoload` (or the `Autoload` tab on older versions) and add it with the name `Haptics`.
+
+Your project should look like this:
+
+```
+your_project/
+├── addons/
+│   └── haptics/
+│       ├── haptics-release.aar
+│       ├── haptics_export_plugin.gd
+│       └── plugin.cfg
+├── autoload/
+│   └── Haptics.gd
+├── ios/
+│   └── plugins/
+│       └── haptics/
+│           ├── haptics.debug.a
+│           ├── haptics.gdip
+│           └── haptics.release.a
+└── project.godot
+```
+
+Now go to [Usage](#usage).
+
+## Godot 3.x, 4.0, 4.1
+
+### Android
+
+1. Install the Android build template, and enable the [custom/Gradle build](https://docs.godotengine.org/en/stable/tutorials/export/android_gradle_build.html) in your Android export preset.
+2. Extract the Android zip to `android/plugins` in your project.
+3. In your Android export preset, enable the `Haptics` plugin and the `Vibrate` permission.
+
+### iOS
+
+1. Extract the iOS zip to `ios/plugins` in your project.
+2. Enable the `Haptics` plugin in your iOS export preset.
+
+### Autoload
+
+Download the autoload file for [Godot 3](./autoload/godot_3/Haptics.gd) or [Godot 4](./autoload/godot_4/Haptics.gd), then add it to your project's Autoload list with the name `Haptics`.
 
 # Usage
 
-To use this plugin more easily, add an `autoload` script.
+Call `init()` once, for example in your first scene:
 
-Download your Godot version's [autoload file](./autoload) and add it to your project's Autoload list.
+```gdscript
+func _ready():
+	Haptics.init()
+```
 
-Then you can easily use it anywhere with:
+Then you can use it anywhere:
 
-````gdscript
+```gdscript
 Haptics.light()
 Haptics.medium()
 Haptics.heavy()
+```
 
-Why have to call `init()`. Well, if you don't want to call init, you can change `init()` to `_ready()` on the `autoload` file. But from my experience when using many plugins, initializing all plugins on `_ready()` is not a good idea. So, I let you choose whenever you init the plugin. When showing a loading scene...etc...
+Why do you have to call `init()`? From my experience when using many plugins, initializing all of them on `_ready()` is not a good idea, so you can choose when to do it (while showing a loading scene, for example). If you don't want to call it yourself, rename `init()` to `_ready()` in the autoload file.
 
-For more detail, see [examples](./example/)
+_Note_: Haptics only work on a real device, not in the editor or simulator.
+
+For more detail, see [examples](./example/).
 
 # API
 
 ## Methods
 
 ```gdscript
-void light(AndroidVibrationUsage android_usage = AndroidVibrationUsage.USAGE_UNKNOWN) # A collision between small, light user interface elements
-void medium(AndroidVibrationUsage android_usage = AndroidVibrationUsage.USAGE_UNKNOWN) # A collision between moderately sized user interface elements
-void heavy(AndroidVibrationUsage android_usage = AndroidVibrationUsage.USAGE_UNKNOWN) # A collision between large, heavy user interface elements
-````
-
-On iOS, android_usage is ignored.
+void light() # A collision between small, light user interface elements
+void medium() # A collision between moderately sized user interface elements
+void heavy() # A collision between large, heavy user interface elements
+```
 
 # Contribute
 

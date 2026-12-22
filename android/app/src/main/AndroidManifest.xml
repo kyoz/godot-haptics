@@ -4,7 +4,7 @@
 
     <application>
         <meta-data
-            android:name="org.godotengine.plugin.v1.Haptics"
+            android:name="org.godotengine.plugin.${godotPluginVersion}.Haptics"
             android:value="vn.kyoz.godot.haptics.Haptics" />
     </application>
     <uses-permission android:name="android.permission.VIBRATE" />

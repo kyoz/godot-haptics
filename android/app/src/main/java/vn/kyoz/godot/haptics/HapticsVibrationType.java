@@ -7,4 +7,6 @@ public interface HapticsVibrationType {
     int[] getAmplitudes();
 
     long[] getOldSDKPattern();
+
+    int getPredefinedEffect();
 }

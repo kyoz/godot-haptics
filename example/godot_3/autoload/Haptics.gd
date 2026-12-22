@@ -9,15 +9,6 @@ var haptics = null
 func init():
 	if Engine.has_singleton("Haptics"):
 		haptics = Engine.get_singleton("Haptics")
-		init_signals()
-
-
-func init_signals():
-	haptics.connect("error", self, "_on_error")
-
-
-func _on_error(error_message):
-	emit_signal("on_error", error_message)
 
 
 func light():

@@ -4,17 +4,19 @@ on:
   push:
     tags:
       - '*'
+  # Allow to run it manually, to test the build without a new tag
+  workflow_dispatch:
 
 jobs:
   build-android:
     name: Building for Android
-    runs-on: "ubuntu-latest"
+    runs-on: "ubuntu-24.04"
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v5
     
       - name: Setup Java
-        uses: actions/setup-java@v3
+        uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '17'
@@ -25,7 +27,7 @@ jobs:
           ./scripts/android/release.sh
           ls -l .release/android
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: android-plugins
           path: .release/android/*.zip
@@ -34,16 +36,15 @@ jobs:
 
   build-ios:
     name: Building for iOS
-    runs-on: "macos-latest"
+    runs-on: "macos-26"
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v5
     
       - name: Set up Python 3.x
-        uses: actions/setup-python@v2
+        uses: actions/setup-python@v6
         with:
           python-version: '3.x'
-          architecture: 'x64'
 
       - name: Configuring Python
         run: |
@@ -57,7 +58,7 @@ jobs:
           ./scripts/ios/release.sh
           ls -l .release/ios
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: ios-plugins
           path: .release/ios/*.zip

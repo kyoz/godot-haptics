@@ -52,10 +52,12 @@ Coding android plugin in `./android` folder
 Then run:
 
 ```sh
-./scripts/android/build <version>
+./scripts/android/build.sh <version>
 ```
 
 The plugin will build and also copy to the example, and you are ready to test it :)
+
+Godot 4.2+ use Android plugin v2, so it will be copied to `addons/haptics` (the addon files are in `./android/addon`). Older versions use v1 and will be copied to `android/plugins`. The scripts choose the right one based on the version.
 
 (Remember the check if the plugin is checked in exported preset)
 
@@ -66,7 +68,7 @@ Coding iOS plugin in `./ios` folder
 Then run:
 
 ```sh
-./scripts/android/build <version>
+./scripts/ios/build.sh <version>
 ```
 
 The plugin will build and also copy to the example, just export the ios project (make sure to check the plugin in export preset)
